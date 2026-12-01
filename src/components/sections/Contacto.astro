@@ -1,0 +1,148 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { estudio, areas, direccionCompleta } from '../../data/estudio';
+
+const mapsSrc = `https://www.google.com/maps?q=${encodeURIComponent(estudio.direccion.mapsQuery)}&output=embed`;
+const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(estudio.direccion.mapsQuery)}`;
+
+// Minimal underline fields.
+const field =
+  'mt-1 block w-full min-h-12 border-0 border-b border-slate-300 bg-transparent px-0 py-3 text-lg font-light text-ink placeholder:text-slate-400 focus:border-ink focus:ring-0 focus:outline-none aria-[invalid=true]:border-[#b42318]';
+const label = 'text-sm text-slate-600';
+---
+
+<section id="contacto" class="py-24 sm:py-32" aria-labelledby="contacto-title">
+  <div class="container-x">
+    <h2 id="contacto-title" class="section-head reveal">Contacto</h2>
+
+    <div class="mt-14 grid gap-20 lg:grid-cols-12">
+      <form id="form-contacto" data-wa={estudio.telefono.waNumero} class="reveal lg:col-span-7" novalidate>
+        <p class="max-w-md text-lg leading-relaxed font-light text-slate-600">
+          Contanos tu caso. Al enviar, se abre WhatsApp con tu mensaje listo.
+        </p>
+        <div class="mt-10 grid gap-8 sm:grid-cols-2">
+          <div>
+            <label for="f-nombre" class={label}>Nombre y apellido</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required class={field} aria-describedby="f-error" />
+          </div>
+          <div>
+            <label for="f-telefono" class={label}>Teléfono</label>
+            <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required class={field} aria-describedby="f-error" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-area" class={label}>Área de consulta</label>
+            <select id="f-area" name="area" required class={`${field} cursor-pointer`} aria-describedby="f-error">
+              <option value="">Elegí una opción</option>
+              {areas.map((a) => <option value={a.nombre}>{a.nombre}</option>)}
+              <option value="Otro tema">Otro tema / no estoy seguro</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-mensaje" class={label}>Mensaje</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" required class={`${field} resize-y`} aria-describedby="f-error"></textarea>
+          </div>
+        </div>
+
+        <p id="f-error" class="mt-6 hidden text-sm text-[#b42318]" role="alert"></p>
+
+        <button type="submit" class="btn btn-dark mt-10 w-full sm:w-auto">
+          Enviar por WhatsApp
+          <ArrowRight size={18} stroke-width={1.5} aria-hidden="true" />
+        </button>
+      </form>
+
+      <div class="reveal lg:col-span-5">
+        <dl class="grid gap-8">
+          <div>
+            <dt class={label}>Dirección</dt>
+            {/* TODO: confirmar dirección (la web actual muestra dos distintas). */}
+            <dd class="mt-1 text-lg font-light">
+              <a href={mapsLink} target="_blank" rel="noopener" class="underline decoration-slate-300 underline-offset-[6px] hover:decoration-ink">
+                {direccionCompleta}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class={label}>Teléfono y WhatsApp</dt>
+            <dd class="text-lg font-light"><a href={estudio.telefono.tel} class="inline-flex min-h-11 items-center hover:underline">{estudio.telefono.visible}</a></dd>
+          </div>
+          <div>
+            <dt class={label}>Email</dt>
+            <dd class="text-lg font-light">
+              <a href={`mailto:${estudio.email}`} class="inline-flex min-h-11 items-center break-all hover:underline">{estudio.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class={label}>Instagram</dt>
+            <dd class="text-lg font-light">
+              <a href={estudio.instagram.url} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center hover:underline">{estudio.instagram.usuario}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class={label}>Horario</dt>
+            {/* TODO: confirmar horario de atención. */}
+            {estudio.horario.map((h) => <dd class="mt-1 font-light">{h.dias}: {h.horas}</dd>)}
+          </div>
+        </dl>
+
+        <div class="mt-10 overflow-hidden bg-mist">
+          <iframe
+            src={mapsSrc}
+            title={`Mapa de ubicación de ${estudio.nombre}`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block aspect-[4/3] w-full border-0 grayscale"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('form-contacto') as HTMLFormElement | null;
+  const errorEl = document.getElementById('f-error');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const nombre = String(data.get('nombre') ?? '').trim();
+    const telefono = String(data.get('telefono') ?? '').trim();
+    const area = String(data.get('area') ?? '').trim();
+    const mensaje = String(data.get('mensaje') ?? '').trim();
+
+    const fields: [string, string, string][] = [
+      [nombre, 'f-nombre', 'tu nombre'],
+      [telefono, 'f-telefono', 'tu teléfono'],
+      [area, 'f-area', 'el área de consulta'],
+      [mensaje, 'f-mensaje', 'un mensaje'],
+    ];
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    const missing = fields.filter(([v]) => !v);
+    if (missing.length) {
+      missing.forEach(([, id]) => document.getElementById(id)?.setAttribute('aria-invalid', 'true'));
+      if (errorEl) {
+        errorEl.textContent = `Por favor, completá ${new Intl.ListFormat('es', { type: 'conjunction' }).format(missing.map(([, , l]) => l))}.`;
+        errorEl.classList.remove('hidden');
+      }
+      document.getElementById(missing[0][1])?.focus();
+      return;
+    }
+    errorEl?.classList.add('hidden');
+
+    const texto = [
+      'Hola, quisiera hacer una consulta con Sinergia Jurídica.',
+      '',
+      `Nombre: ${nombre}`,
+      `Teléfono: ${telefono}`,
+      `Área: ${area}`,
+      '',
+      mensaje,
+    ].join('\n');
+
+    const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(texto)}`;
+    // Note: passing 'noopener' makes window.open return null, so detach the opener manually.
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url;
+  });
+</script>

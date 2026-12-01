@@ -1,0 +1,47 @@
+---
+import { Plus } from '@lucide/astro';
+
+// TODO: validar con el estudio todas las preguntas y respuestas.
+const faqs = [
+  {
+    q: '¿Cómo es la primera consulta?',
+    a: 'Nos contás tu situación y te explicamos con claridad tus opciones, los pasos a seguir y qué documentación conviene reunir. Podés coordinarla por WhatsApp.',
+  },
+  {
+    q: '¿Atienden consultas online?',
+    a: 'Sí. Podemos hacer la consulta por videollamada o avanzar por WhatsApp y correo electrónico. También atendemos de forma presencial en la Ciudad de Mendoza.',
+  },
+  {
+    q: '¿Cuánto cuesta una consulta?',
+    a: 'Depende del tipo de caso. Te informamos el valor antes de la consulta, sin sorpresas, y si avanzamos te explicamos los honorarios por escrito.',
+  },
+  {
+    q: 'Fui víctima de una estafa virtual o me hackearon una cuenta. ¿Qué hago primero?',
+    a: 'No borres nada. Guardá capturas con fecha y hora, enlaces y comprobantes. Si hay dinero involucrado, avisá de inmediato a tu banco o billetera virtual. Después, consultanos para definir cómo y dónde denunciar.',
+  },
+  {
+    q: '¿Atienden casos fuera de la Ciudad de Mendoza?',
+    a: 'Sí. Trabajamos con clientes de distintos departamentos de la provincia y, en muchos casos, podemos avanzar de manera remota.',
+  },
+];
+---
+
+<section id="preguntas-frecuentes" class="py-24 sm:py-32" aria-labelledby="faq-title">
+  <div class="container-x grid gap-12 lg:grid-cols-12">
+    <h2 id="faq-title" class="section-head reveal self-start lg:col-span-4">Preguntas</h2>
+
+    <div class="reveal border-b border-slate-200 lg:col-span-8">
+      {
+        faqs.map((f) => (
+          <details class="faq border-t border-slate-200" name="faq">
+            <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-5 text-left text-lg font-light sm:text-xl">
+              <span>{f.q}</span>
+              <Plus size={22} stroke-width={1.25} class="faq-icon shrink-0" aria-hidden="true" />
+            </summary>
+            <p class="max-w-2xl pb-7 leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+
+/*
+ * Visual language: monochrome, editorial, lots of air.
+ * One geometric sans (Outfit), brand navy (#324158) + white + cream, diagonal cuts as the only ornament.
+ */
+@theme {
+  --font-sans: 'Outfit Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-ink: #324158;
+  --color-ink-deep: #263247;
+  --color-paper: #ffffff;
+  --color-mist: #f4f2ec;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'ss01';
+  }
+  /* Offset anchors so the fixed header doesn't cover section titles. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[3px] px-7 py-3 text-[0.95rem] font-medium tracking-wide transition-colors duration-200;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-ink-deep;
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-mist;
+  }
+  .link-arrow {
+    @apply inline-flex min-h-11 items-center gap-2 font-medium;
+  }
+  .link-arrow svg {
+    @apply transition-transform duration-200;
+  }
+  .link-arrow:hover svg {
+    transform: translateX(4px);
+  }
+  /* "Title ———" section heading */
+  .section-head {
+    @apply flex items-center gap-4 text-[1.75rem] font-light tracking-tight whitespace-nowrap sm:gap-5 sm:text-4xl;
+  }
+  .section-head::after {
+    content: '';
+    @apply block h-px w-10 shrink-0 bg-current sm:w-24;
+  }
+}
+
+/* Scroll reveal: visible without JS; only hidden when JS is on and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Manifesto: each phrase "inks in" as it scrolls through the viewport (progressive enhancement). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-in > span {
+      animation: ink-in linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 50%;
+    }
+  }
+}
+@keyframes ink-in {
+  from {
+    color: #c3cad6;
+  }
+  to {
+    color: var(--color-ink);
+  }
+}
+
+/* Header: transparent over dark heroes, solid once scrolled (JS adds data-scrolled). */
+.site-header {
+  color: #fff;
+  background: var(--color-ink);
+}
+.js .site-header {
+  background: transparent;
+}
+.js .site-header[data-scrolled],
+.js .site-header[data-solid],
+.site-header[data-menu-open] {
+  color: var(--color-ink);
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 1px 0 rgb(50 65 88 / 0.12);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .js .site-header[data-scrolled],
+  .js .site-header[data-solid] {
+    background: rgb(255 255 255 / 0.85);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* FAQ accordion (native <details>) */
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary {
+  list-style: none;
+}
+.faq .faq-icon {
+  transition: transform 0.25s ease;
+}
+.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}

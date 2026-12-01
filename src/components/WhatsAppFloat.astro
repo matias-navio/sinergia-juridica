@@ -1,0 +1,39 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { waLink } from '../data/estudio';
+interface Props {
+  mensaje?: string;
+}
+const { mensaje } = Astro.props;
+---
+
+<a
+  id="wa-float"
+  href={waLink(mensaje)}
+  target="_blank"
+  rel="noopener"
+  class="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full border border-white/25 bg-ink text-white shadow-[0_8px_30px_rgb(0_0_0/0.25)] transition-[transform,opacity] duration-300 hover:scale-105 focus-visible:scale-105 data-[hidden]:pointer-events-none data-[hidden]:translate-y-4 data-[hidden]:opacity-0 sm:right-8 sm:bottom-8"
+>
+  <WhatsAppIcon size={26} />
+  <span class="sr-only">Escribinos por WhatsApp (se abre en una nueva pestaña)</span>
+</a>
+
+<script>
+  // Hide the floating button while the page's own WhatsApp CTAs are on screen,
+  // so it never covers them. Without JS it simply stays visible.
+  const btn = document.getElementById('wa-float');
+  const sentinel = document.querySelector('[data-float-sentinel]');
+  if (btn && sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      const hide = entry.isIntersecting;
+      btn.toggleAttribute('data-hidden', hide);
+      if (hide) {
+        btn.setAttribute('tabindex', '-1');
+        btn.setAttribute('aria-hidden', 'true');
+      } else {
+        btn.removeAttribute('tabindex');
+        btn.removeAttribute('aria-hidden');
+      }
+    }).observe(sentinel);
+  }
+</script>

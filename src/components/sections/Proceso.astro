@@ -1,0 +1,31 @@
+---
+const pasos = [
+  { titulo: 'Consulta', texto: 'Nos contás qué pasó.' },
+  { titulo: 'Análisis', texto: 'Estudiamos los hechos y la documentación.' },
+  { titulo: 'Estrategia', texto: 'Te proponemos un camino claro.' },
+  { titulo: 'Acompañamiento', texto: 'Te representamos hasta el final.' },
+];
+---
+
+<section id="como-trabajamos" class="py-24 sm:py-32" aria-labelledby="proceso-title">
+  <div class="container-x">
+    <h2 id="proceso-title" class="section-head reveal">Cómo trabajamos</h2>
+    <ol class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        pasos.map((p, i) => (
+          <li class="reveal">
+            <span class="block text-sm text-slate-500 tabular-nums" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="mt-4 block h-px w-full bg-ink/80" aria-hidden="true" />
+            <h3 class="mt-6 text-2xl font-light">
+              <span class="sr-only">Paso {i + 1}: </span>
+              {p.titulo}
+            </h3>
+            <p class="mt-2 text-slate-600">{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

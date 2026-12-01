@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Estudio from '../components/sections/Estudio.astro';
+import Areas from '../components/sections/Areas.astro';
+import Informatico from '../components/sections/Informatico.astro';
+import Proceso from '../components/sections/Proceso.astro';
+import Equipo from '../components/sections/Equipo.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import Contacto from '../components/sections/Contacto.astro';
+---
+
+<BaseLayout
+  title="Estudio jurídico en Mendoza | Sinergia Jurídica Abogados"
+  description="Estudio jurídico en la Ciudad de Mendoza. Derecho penal, familia, civil, laboral y empresarial, con foco en derecho informático y delitos cibernéticos. Consultanos por WhatsApp."
+>
+  <Hero />
+  <Estudio />
+  <Areas />
+  <Informatico />
+  <Proceso />
+  <Equipo />
+  {/* TODO: sección de testimonios/reseñas. Solo agregar con testimonios reales y autorizados por los clientes. */}
+  <FAQ />
+  <Contacto />
+</BaseLayout>

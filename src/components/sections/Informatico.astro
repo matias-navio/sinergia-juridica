@@ -1,0 +1,51 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Facets from '../Facets.astro';
+import WhatsAppIcon from '../WhatsAppIcon.astro';
+import { areaInformatica, waLink, waMensajeArea } from '../../data/estudio';
+
+const temas = [
+  'Estafas virtuales y phishing',
+  'Hackeo de cuentas y suplantación de identidad',
+  'Grooming y acoso en redes',
+  'Difusión no consentida de contenido íntimo',
+  'Privacidad y protección de datos',
+];
+---
+
+<section id="derecho-informatico" class="relative isolate mt-24 overflow-hidden py-24 text-white sm:mt-32 sm:py-36" aria-labelledby="info-title">
+  <Facets variant="band" />
+
+  <div class="container-x grid gap-16 lg:grid-cols-12">
+    <div class="reveal lg:col-span-6">
+      <p class="flex items-center gap-4 text-sm tracking-wide text-slate-300">
+        <span class="h-px w-10 bg-slate-300" aria-hidden="true"></span>
+        Nuestro diferencial
+      </p>
+      <h2 id="info-title" class="mt-8 text-4xl leading-[1.08] font-light tracking-tight sm:text-5xl lg:text-6xl">
+        Derecho informático y delitos cibernéticos.
+      </h2>
+      <p class="mt-8 max-w-md text-lg leading-relaxed font-light text-slate-300">
+        Cuando el problema es digital, cada hora cuenta. Sabemos cómo preservar la evidencia, frenar el daño y avanzar por la vía correcta.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+        <a href={waLink(waMensajeArea(areaInformatica))} target="_blank" rel="noopener" class="btn btn-light">
+          <WhatsAppIcon size={18} />
+          Consultar un caso
+        </a>
+        <a href={`/areas/${areaInformatica.slug}`} class="link-arrow justify-center text-white">
+          Conocer más
+          <ArrowRight size={18} stroke-width={1.5} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <ul class="reveal self-end border-b border-white/15 lg:col-span-5 lg:col-start-8">
+      {
+        temas.map((t) => (
+          <li class="border-t border-white/15 py-5 text-lg font-light text-slate-200">{t}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+const manifiesto = [
+  'Sinergia Jurídica es un estudio de la Ciudad de Mendoza',
+  'con una premisa simple: abogacía centrada en el cliente.',
+  'Escuchamos, explicamos con claridad',
+  'y sumamos conocimiento en tecnología',
+  'para los conflictos de hoy.',
+];
+
+const valores = [
+  { titulo: 'Ágil', texto: 'Respondemos rápido y te mantenemos al tanto de cada avance.' },
+  { titulo: 'Colaborativo', texto: 'Trabajamos con vos y te explicamos cada opción en lenguaje claro.' },
+  { titulo: 'Eficaz', texto: 'Buscamos la vía más conveniente para tu caso, sea un acuerdo o un juicio.' },
+];
+---
+
+<section id="estudio" class="py-24 sm:py-36" aria-labelledby="estudio-title">
+  <div class="container-x">
+    <h2 id="estudio-title" class="sr-only">El estudio</h2>
+    <p class="ink-in mx-auto max-w-4xl text-center text-2xl leading-[1.5] font-light sm:text-[2.1rem]">
+      {manifiesto.map((frase) => <span>{frase} </span>)}
+    </p>
+
+    <ul class="mt-24 grid border-t border-slate-200 sm:mt-32 md:grid-cols-3">
+      {
+        valores.map((v, i) => (
+          <li class:list={['reveal py-10 md:px-10 md:py-12', i > 0 && 'border-t border-slate-200 md:border-t-0 md:border-l', i === 0 && 'md:pl-0']}>
+            <h3 class="text-3xl font-light tracking-tight sm:text-4xl">{v.titulo}.</h3>
+            <p class="mt-4 max-w-xs leading-relaxed text-slate-600">{v.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

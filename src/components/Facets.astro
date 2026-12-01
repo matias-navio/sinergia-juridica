@@ -1,0 +1,39 @@
+---
+/**
+ * Decorative diagonal planes for dark sections — the site's only ornament.
+ * Stands in for photography (no stock images). Purely presentational.
+ */
+interface Props {
+  variant?: 'hero' | 'band';
+}
+const { variant = 'hero' } = Astro.props;
+---
+
+{
+  variant === 'hero' ? (
+    <svg class="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="fx-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4a5d7c" />
+          <stop offset="1" stop-color="#324158" />
+        </linearGradient>
+        <linearGradient id="fx-b" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.10" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="#324158" />
+      <path d="M760 0h680v900H420z" fill="url(#fx-a)" />
+      <path d="M1040 0h400v520L880 900H700z" fill="url(#fx-b)" />
+      <path d="M0 760 1440 560v340H0z" fill="#ffffff" fill-opacity="0.035" />
+      <path d="M1180 0h22L842 900h-22z" fill="#ffffff" fill-opacity="0.08" />
+    </svg>
+  ) : (
+    <svg class="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <rect width="1440" height="800" fill="#324158" />
+      <path d="M0 0h560L260 800H0z" fill="#ffffff" fill-opacity="0.03" />
+      <path d="M1440 0v800H980L1260 0z" fill="#ffffff" fill-opacity="0.045" />
+      <path d="M612 0h16L328 800h-16z" fill="#ffffff" fill-opacity="0.06" />
+    </svg>
+  )
+}

@@ -1,0 +1,32 @@
+---
+import { estudio } from '../../data/estudio';
+const [director] = estudio.equipo;
+---
+
+<section id="equipo" class="bg-mist py-24 sm:py-32" aria-labelledby="equipo-title">
+  <div class="container-x">
+    <h2 id="equipo-title" class="section-head reveal">Equipo</h2>
+
+    <div class="mt-14 grid items-end gap-10 md:grid-cols-12 md:gap-16">
+      {/* TODO: reemplazar este placeholder por una foto profesional real (idealmente en blanco y negro, formato vertical). */}
+      <div
+        class="reveal relative isolate aspect-[4/5] w-full max-w-sm overflow-hidden bg-ink md:col-span-5"
+        role="img"
+        aria-label={`Espacio reservado para la foto de ${director.nombre}`}
+      >
+        <svg class="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <path d="M240 0h160v500H60z" fill="#ffffff" fill-opacity="0.06"></path>
+          <path d="M330 0h14L104 500H90z" fill="#ffffff" fill-opacity="0.08"></path>
+        </svg>
+        <span class="absolute bottom-6 left-6 text-7xl font-extralight tracking-tight text-white/90" aria-hidden="true">{director.iniciales}</span>
+      </div>
+
+      <div class="reveal md:col-span-7 md:pb-4">
+        <h3 class="text-4xl font-light tracking-tight sm:text-5xl">{director.nombre}</h3>
+        <p class="mt-3 text-slate-600">{director.cargo}</p>
+        <p class="mt-8 max-w-lg text-lg leading-relaxed font-light">{director.bio}</p>
+      </div>
+    </div>
+    {/* TODO: sumar más integrantes del equipo si corresponde (agregarlos en src/data/estudio.ts). */}
+  </div>
+</section>
